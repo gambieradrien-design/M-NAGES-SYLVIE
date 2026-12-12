@@ -1,16 +1,16 @@
 // Service worker : l'app fonctionne hors connexion.
 // Stratégie « réseau d'abord » : si internet est disponible on prend la dernière version,
 // sinon on sert la copie enregistrée sur le téléphone.
-const CACHE = 'menages-v1';
+const CACHE = 'menages-v2';
 const FILES = [
   './',
   './index.html',
   './app.js',
-  './vendor/jspdf.umd.min.js',
+  './jspdf.umd.min.js',
   './manifest.webmanifest',
-  './icons/apple-touch-icon.png',
-  './icons/icon-192.png',
-  './icons/icon-512.png'
+  './apple-touch-icon.png',
+  './icon-192.png',
+  './icon-512.png'
 ];
 
 self.addEventListener('install', (e) => {
