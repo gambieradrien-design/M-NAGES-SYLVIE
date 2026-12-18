@@ -174,7 +174,8 @@ VIEWS.accueil = () => {
   const s = db.settings;
   const t = today(), ym = t.slice(0, 7);
   const mens = db.menages.filter((m) => m.date.startsWith(ym));
-  const b = bilanMois(ym);
+  const prest = sum(mens.map(menageTotal));
+  const cote = round2(prest * num(s.tauxCotis) / 100);
   let h = '';
 
   // Premiers pas
@@ -195,11 +196,11 @@ VIEWS.accueil = () => {
 
   h += `<div class="card"><h2>${monthLabel(ym)}</h2><div class="stats">
     <div class="stat"><div class="v">${mens.length}</div><div class="l">ménage${mens.length > 1 ? 's' : ''} réalisé${mens.length > 1 ? 's' : ''}</div></div>
-    <div class="stat"><div class="v">${eur(sum(mens.map(menageTotal)))}</div><div class="l">de prestations</div></div>
-    <div class="stat hl"><div class="v">${eur(b.ca)}</div><div class="l">encaissé ce mois</div></div>
-    <div class="stat"><div class="v">${eur(b.cote)}</div><div class="l">à mettre de côté</div></div>
+    <div class="stat"><div class="v">${eur(prest)}</div><div class="l">de prestations</div></div>
+    <div class="stat hl"><div class="v">${eur(prest - cote)}</div><div class="l">net pour toi</div></div>
+    <div class="stat"><div class="v">${eur(cote)}</div><div class="l">à mettre de côté (${pct(s.tauxCotis)})</div></div>
   </div>
-  ${num(s.objectif) > 0 ? `<p class="small muted" style="margin:10px 0 0">Objectif : ${eur(s.objectif)} · ${Math.round(b.ca / num(s.objectif) * 100)} % atteint</p>` : ''}
+  ${num(s.objectif) > 0 ? `<p class="small muted" style="margin:10px 0 0">Objectif : ${eur(s.objectif)} · ${Math.round(prest / num(s.objectif) * 100)} % atteint</p>` : ''}
   </div>`;
 
   // À facturer
